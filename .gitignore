@@ -25,3 +25,7 @@ __pycache__/
 *.png
 *.jpg
 .DS_Store
+*.mpp
+*.mpe
+morphe-signing.key
+morphe-data/

@@ -4,7 +4,22 @@
 
 HomeFilter 让你减少在 YouTube 首页重复看到的已订阅频道视频。可以跟随全部订阅，也可以只选几个频道，给它们设置一个共同的过滤概率。去「订阅」页仍然能正常查看视频。
 
-**版本 1.4.1** · 真机验证环境为 YouTube 21.35.448、Morphe 2.8.0。这个非官方仓库只提供补丁源码和工具。没有打包 YouTube、Morphe 或可直接刷入的模块。GitHub 的 Download ZIP 下载的是源码。
+**[下载 HomeFilter 1.4.1 补丁](https://github.com/sw1313/youtube-morphe-homefilter/releases/download/v1.4.1/homefilter-1.4.1.mpp)** · [在 Morphe Manager 中添加补丁源](https://morphe.software/add-source?github=sw1313/youtube-morphe-homefilter) · [发布说明](https://github.com/sw1313/youtube-morphe-homefilter/releases/tag/v1.4.1)
+
+## 在 Morphe Manager 中使用
+
+这是第三方附加补丁，依赖官方 Morphe YouTube 补丁。请在**同一次打补丁**时选中两个来源。无需先安装其他 HomeFilter 版本。
+
+1. 在 Manager 的「设置」中打开「专家模式」。
+2. 在「补丁源」点 **＋**，选择以下一种方式添加。
+   - **本地**，选择下载的 `homefilter-1.4.1.mpp` 文件。保留原扩展名，无需解压。
+   - **远程**，粘贴 `https://github.com/sw1313/youtube-morphe-homefilter`。如果上方的添加链接没有唤起 Manager，请用这种方式。
+3. 选择原版 YouTube APK。保留 **Morphe Patches** 标签下的官方推荐项，切换到 **HomeFilter by sw1313** 标签，手动勾选 **HomeFilter**。不同来源有独立的勾选状态。
+4. 开始打补丁，完成后按 Manager 的方式安装。若仅选了 HomeFilter，请返回检查两个来源的 YouTube 支持和勾选状态。
+
+验证组合为 YouTube 21.35.448、官方补丁 2.8.0 和 Morphe Desktop 2.8.0。补丁包已通过桌面端完整打包验证，尚未在手机 Manager 内实测导入。此前真机验证的是同一功能的手工集成版。其他 YouTube 版本标为实验性。
+
+发布附件不包含 YouTube APK、官方补丁包或 Magisk 模块。GitHub 的 Source code ZIP 只含源码。[Manager 补丁源使用说明](https://github.com/MorpheApp/morphe-manager/blob/main/docs/patch-sources.md)
 
 ## 使用
 

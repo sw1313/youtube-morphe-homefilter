@@ -23,6 +23,18 @@ Gradle fetches tooling and test dependencies from Maven Central. The Python scri
 | `smali/` | Existing custom settings, card filtering, sampling, CSV and event handling |
 | `tests/ParserTest.java` | Synthetic fixtures covering empty results, pagination, nested commands and partial responses |
 
+## Build the Manager bundle
+
+After running `python build.py`, switch to JDK 21 and point `GRADLE_HOME` to Gradle 9.4.1. Download the all-in-one JAR from [Morphe Desktop 2.8.0](https://github.com/MorpheApp/morphe-desktop/releases/tag/v2.8.0) and substitute its path below.
+
+```sh
+python manager/bundle.py /path/to/morphe-desktop-2.8.0-all.jar
+```
+
+The output is `build/manager/homefilter-1.4.1.mpp`. The script extracts a compile-time API from the local desktop JAR, compiles the entry point with Gradle’s Kotlin compiler, builds the Android patch code with D8 and lists the resulting patch with Desktop. The bundle includes desktop and Android entry points plus the custom extension. The generated `build/manager/patches-bundle.json` is remote-source metadata for this repository. Adjust the repository, author and version before publishing a fork.
+
+The Manager integration in `manager/HomeFilterPatch.kt` waits for other patches to load their extensions before modifying the four host methods. It fails if the required hooks are missing. The legacy module and manual integration paths below are alternatives to the Manager workflow.
+
 ## Upgrade an existing module
 
 For a HomeFilter 1.3, 1.3.1 or 1.4 module from the same series, keep the original ZIP as a backup. Complete the standalone build, then run the following command with your input and output filenames.

@@ -23,6 +23,18 @@ python build.py
 | `smali/` | 已有自制补丁的设置、卡片判断、概率抽样、CSV 和事件处理代码 |
 | `tests/ParserTest.java` | 合成数据测试，包括空结果、分页、嵌套命令和部分响应 |
 
+## 构建 Manager 补丁包
+
+先按上文运行 `python build.py`，再将 Java 切换到 JDK 21，指定 Gradle 9.4.1 的安装目录 `GRADLE_HOME`。下载 [Morphe Desktop 2.8.0](https://github.com/MorpheApp/morphe-desktop/releases/tag/v2.8.0)的完整 JAR，替换下面命令中的示例路径。
+
+```sh
+python manager/bundle.py /path/to/morphe-desktop-2.8.0-all.jar
+```
+
+输出在 `build/manager/homefilter-1.4.1.mpp`。脚本从本地 Desktop JAR 提取编译所需的 API，用 Gradle 附带的 Kotlin 编译器构建入口，用 D8 生成 Android 补丁代码，最后调用 Desktop 列出可用补丁。发布包同时包含桌面入口、Android 入口和自制扩展。`build/manager/patches-bundle.json` 是此仓库发布时使用的远程源元数据。自行发布时请先修改仓库地址、作者和版本信息。
+
+Manager 版本通过 `manager/HomeFilterPatch.kt` 接入四个宿主方法。它等待其他补丁加载扩展后再写入，缺少所需接口时会中止。下文是手工集成和旧版模块的替代路径，不需要和 Manager 叠加使用。
+
 ## 升级已有模块
 
 已有同系列 HomeFilter 1.3、1.3.1 或 1.4 模块时，先保留原文件，完成上面的构建，再运行以下命令。输入和输出文件名可自行替换。
