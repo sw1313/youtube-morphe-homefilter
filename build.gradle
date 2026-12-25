@@ -1,0 +1,19 @@
+repositories { mavenCentral() }
+
+configurations {
+    tools
+    testLibs
+}
+
+dependencies {
+    tools 'org.smali:smali:2.5.2'
+    tools 'org.smali:baksmali:2.5.2'
+    testLibs 'junit:junit:4.13.2'
+    testLibs 'org.json:json:20250517'
+}
+
+tasks.register('deps', Sync) {
+    from configurations.tools
+    from configurations.testLibs
+    into layout.buildDirectory.dir('lib')
+}
